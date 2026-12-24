@@ -22,7 +22,7 @@ In the code, cancelling is `PATCH /api/reservations/:id/cancel` (not `PUT`), `GE
 
 ### Which Angular version is it?
 
-`frontend/package.json` uses Angular ^20.3 and TypeScript ~5.8. The README badge says Angular 19 and TypeScript 5.7.
+`frontend/package.json` uses Angular ^20.3 and TypeScript ~5.8.
 
 ### Port 80 is busy.
 
