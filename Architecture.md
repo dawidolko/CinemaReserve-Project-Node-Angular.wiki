@@ -70,3 +70,5 @@ flowchart LR
     E -->|Sequelize| DB[(MySQL 8)]
     B -->|poster URLs| T[image.tmdb.org]
 ```
+
+![Application Architecture](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/diagrams/architecture.svg)

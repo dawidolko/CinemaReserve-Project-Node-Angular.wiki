@@ -1,5 +1,7 @@
 # CinemaReserve
 
+![CinemaReserve: a picture of the project above a band with its logo, its name and cinema.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/CinemaReserve-Project-Node-Angular/images/banner.jpg)
+
 CinemaReserve is a full-stack cinema seat booking app. Visitors browse the "Now Showing" catalogue, open a movie to see its screenings grouped by date, pick seats on a colour-coded seat map and manage their reservations. Admins manage movies, screenings, halls, users and reservations, edit the home page texts and reorder home page sections.
 
 The frontend is an Angular app with standalone components and Tailwind CSS; the backend is a Node.js Express REST API with Sequelize over MySQL and JWT authentication. In Docker, Nginx serves the built SPA and proxies `/api` to Express.
@@ -17,6 +19,10 @@ The frontend is an Angular app with standalone components and Tailwind CSS; the 
 - Editable site texts (hero, footer, promo) and home section order and visibility
 - Seed script with 20 movies, 12 users, 3 halls and screenings for 7 days
 - An accessibility panel on every page (text size, contrast, font, motion)
+
+![Interactive seat map with colour-coded available, taken and VIP seats plus a booking summary sidebar](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/seat-selection.webp)
+
+![Admin dashboard with stat cards, recent reservations table and quick stats](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/admin-dashboard.webp)
 
 ## Tech stack
 
