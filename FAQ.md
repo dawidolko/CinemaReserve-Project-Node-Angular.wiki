@@ -1,8 +1,8 @@
 # FAQ
 
-### All my reservations disappeared after restarting Docker.
+### Do my reservations survive a restart of Docker?
 
-The backend container command is `npm run seed && npm start`, and `seed.js` calls `sequelize.sync({ force: true })`, which drops and recreates every table. Each container restart (and `restart: always` restarts it after a crash or reboot) resets the database to the seed data. Change the command to `npm start` after the first run if you want to keep data.
+Yes, since version 2.0.0. The sample data is written only into an empty database. `npm run seed` run by hand still deletes what is there.
 
 ### I put my settings in a `.env` file, but the backend ignores them.
 
@@ -14,11 +14,15 @@ The Angular services use relative URLs such as `/api/movies`, and `angular.json`
 
 ### Can two people book the same seat?
 
-The API does not check it. `POST /api/reservations` creates one row per seat without looking for an existing active reservation, and the model has no unique index. The seat map shows taken seats, so the UI prevents it in normal use, but simultaneous requests can both succeed.
+No. The seats are taken inside one transaction that locks the showing, and a unique key in the database refuses a second row. In version 1 two simultaneous requests could both succeed.
 
-### The README endpoint table differs from the code.
+### Where did `/api/reservations` go?
 
-In the code, cancelling is `PATCH /api/reservations/:id/cancel` (not `PUT`), `GET /api/halls` requires an admin token, and there are extra routes: `PUT /api/screenings/:id`, `GET /api/auth/me` and `PUT /api/auth/profile`. See [[Architecture]].
+`/api/bookings` takes its place since version 2.0.0: a booking holds the seats first and is paid in a second step. See [[Architecture]].
+
+### Is the payment real?
+
+No. The step is marked as a demo and asks for no card.
 
 ### Which Angular version is it?
 
@@ -28,6 +32,6 @@ In the code, cancelling is `PATCH /api/reservations/:id/cancel` (not `PUT`), `GE
 
 The frontend container binds host port 80. Change `"80:80"` in `.tools/docker/docker-compose.yml`. The API uses 3000 and MySQL 3307.
 
-### `npm test` in the frontend finds nothing.
+### What do the tests cover?
 
-Karma and Jasmine are configured, but there are no `*.spec.ts` files in `frontend/src`.
+`npm test` in `backend/` covers prices, held seats, double booking, the migration, the panel and the rules of the demo on SQLite. In `frontend/` it checks that the Polish and English dictionaries have the same keys.

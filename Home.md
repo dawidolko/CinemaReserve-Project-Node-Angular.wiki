@@ -2,35 +2,37 @@
 
 ![CinemaReserve: a picture of the project above a band with its logo, its name and cinema.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/CinemaReserve-Project-Node-Angular/images/banner.jpg)
 
-CinemaReserve is a full-stack cinema seat booking app. Visitors browse the "Now Showing" catalogue, open a movie to see its screenings grouped by date, pick seats on a colour-coded seat map and manage their reservations. Admins manage movies, screenings, halls, users and reservations, edit the home page texts and reorder home page sections.
+CinemaReserve is the website of a made-up cinema chain. A visitor picks one of five cinemas and a time, holds the seats on a map of the hall, adds something from the bar, pays in a step marked as a demo and gets a ticket with a QR code. The staff plan the halls in a panel. The site speaks Polish and English and has a light and a dark theme.
 
-The frontend is an Angular app with standalone components and Tailwind CSS; the backend is a Node.js Express REST API with Sequelize over MySQL and JWT authentication. In Docker, Nginx serves the built SPA and proxies `/api` to Express.
+The films are real and may be shown by anybody: open films made with Blender and classics that are out of copyright in the United States. The cinemas, prices and customers are sample data.
 
-**Video demo:** [YouTube walkthrough](https://youtu.be/7ygXIAm0sFc)
+**Live demo:** [cinema.dawidolko.pl](https://cinema.dawidolko.pl) · **Version:** 2.0.0, see the [changelog](https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/blob/main/CHANGELOG.md) · **Video of version 1:** [YouTube walkthrough](https://youtu.be/7ygXIAm0sFc)
 
 ## Features
 
-- Home page with hero, "Now Showing", "Coming Soon" and promo sections
-- Movie page with backdrop and screening schedule by date
-- Seat map with free, taken, selected and VIP seats and a booking summary
-- "My reservations" with status and cancel
-- Registration, login and profile with JWT (24 h tokens)
-- Admin panel: dashboard stats, movies (CRUD), screenings, halls with generated seats, users and roles, all reservations
-- Editable site texts (hero, footer, promo) and home section order and visibility
-- Seed script with 20 movies, 12 users, 3 halls and screenings for 7 days
+- Programme for 14 days with filters by genre, format, language, age and time of day
+- Seat map with aisles, VIP seats, seats for two and wheelchair places, and a proposal of the best seats
+- Seats held on the server for 8 minutes; one seat can never be sold twice
+- Normal, reduced, senior and family tickets, the bar and offers that change the price
+- Ticket with a QR code, a calendar file and a page for printing; a return up to 60 minutes before the start
+- Booking without an account, a cinema club with points and a list of films to see
+- Events, coming films, an offers page and a page with the sources of every picture and clip
+- Panel: income and occupancy, a planner that refuses overlaps, a seat map editor, films, cinemas, offers, bar, bookings, accounts and texts
+- Sample data: 24 films, 5 cinemas with 17 halls, 12 users and a programme around today
 - An accessibility panel on every page (text size, contrast, font, motion)
 
-![Interactive seat map with colour-coded available, taken and VIP seats plus a booking summary sidebar](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/seat-selection.webp)
+![Map of a hall with VIP seats, seats for two and wheelchair places, two chosen seats and the price beside it](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/seat-selection.webp)
 
-![Admin dashboard with stat cards, recent reservations table and quick stats](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/admin-dashboard.webp)
+![Timeline of one day in the panel with a lane for every hall](https://raw.githubusercontent.com/dawidolko/CinemaReserve-Project-Node-Angular/main/docs/screenshots/admin-planner.webp)
 
 ## Tech stack
 
 | Part | Technology |
 | --- | --- |
-| Frontend | Angular ^20.3 (standalone components, router, forms), RxJS 7.8, TypeScript ~5.8, Tailwind CSS 3, Karma + Jasmine |
-| Backend | Node.js, Express ^4.18, Sequelize ^6.35, mysql2, jsonwebtoken, bcryptjs, cors; nodemon for development |
-| Database | MySQL 8.0 |
+| Frontend | Angular ^20.3 (standalone components, signals, lazy routes), RxJS 7.8, TypeScript ~5.8, Tailwind CSS 3, uqr |
+| Backend | Node.js, Express ^4.18, Sequelize ^6.35, mysql2 or sqlite3, express-rate-limit, jsonwebtoken, bcryptjs; nodemon for development |
+| Database | MySQL 8.0, or SQLite without a server |
+| Tests | Node test runner in both parts |
 | Runtime | Docker Compose, Node 20 (images), Nginx |
 
 ## Pages
@@ -43,4 +45,4 @@ The frontend is an Angular app with standalone components and Tailwind CSS; the 
 
 ## Credits and license
 
-Code: MIT, see [LICENSE](https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/blob/main/LICENSE). This product uses the TMDB API but is not endorsed or certified by TMDB; posters are linked from `image.tmdb.org` and belong to their owners, see [CREDITS.md](https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/blob/main/CREDITS.md).
+Code: MIT, see [LICENSE](https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/blob/main/LICENSE). Films, photographs and typefaces keep their own licences, listed in [CREDITS.md](https://github.com/dawidolko/CinemaReserve-Project-Node-Angular/blob/main/CREDITS.md) and on the page [Credits](https://cinema.dawidolko.pl/en/credits).
